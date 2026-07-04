@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Café Bloom — Digital Menu</title>
+<meta name="description" content="Scan. Browse. Order. Digital menu for Café Bloom.">
+
+<!--
+  ============================================================
+  HOW TO CUSTOMIZE THIS FILE
+  ============================================================
+  1. Restaurant name/tagline/rating  -> search "EDIT: HERO"
+  2. Address, hours, WhatsApp number -> search "EDIT: FOOTER" and "EDIT: WHATSAPP"
+  3. Menu categories & items         -> search "EDIT: CATEGORY" blocks
+     Each dish is one .menu-item block. Copy/paste the block to add
+     more items. Set data-veg="veg" or data-veg="nonveg" on each item.
+  4. Dish photos (tap-to-view modal) -> add data-photo="https://your-image-url.jpg"
+     to any .menu-item div to show a real photo in its detail popup.
+     Left blank, it shows a nice illustrated placeholder instead — never
+     a broken image icon. IMPORTANT: only use photos you own the rights
+     to (your own photos are best for real conversion), or ones from a
+     source that explicitly licenses free commercial hotlinking, such as
+     images.unsplash.com or images.pexels.com links. Random images pulled
+     from a Google search are usually copyrighted — don't hotlink those.
+  5. Colors                          -> change the CSS variables in :root
+  6. To publish: upload this single file anywhere (Netlify, GitHub Pages,
+     Vercel, or your own hosting), then generate a QR code pointing to
+     that URL (e.g. via qr-code-generator.com) and print/place it on tables.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#FFF8EC;
+    --cream-2:#FFEFD9;
+    --ink:#241A12;
+    --ink-soft:#7A6A5C;
+    --mango:#FF6A1A;
+    --mango-2:#FF9142;
+    --pink:#FF3D77;
+    --pink-soft:#FFE3ED;
+    --leaf:#1E9E5A;
+    --leaf-soft:#E3F7EA;
+    --chili:#E63946;
+    --chili-soft:#FDE4E5;
+    --gold:#FFB020;
+    --white:#FFFFFF;
+    --shadow-soft: 0 10px 30px rgba(36,26,18,0.08);
+    --shadow-card: 0 4px 14px rgba(36,26,18,0.06);
+    --r-lg: 28px;
+    --r-md: 18px;
+    --r-sm: 12px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:
+      radial-gradient(circle at 15% 8%, #FFE7CF 0%, transparent 45%),
+      radial-gradient(circle at 85% 92%, #FFE0EA 0%, transparent 45%),
+      #FBF3E6;
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  .app-shell{
+    max-width:560px;
+    margin:0 auto;
+    background:var(--cream);
+    min-height:100vh;
+    position:relative;
+    box-shadow:0 0 60px rgba(0,0,0,0.06);
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{font-family:'Fraunces', serif; margin:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:34px 24px 56px;
+    background:linear-gradient(135deg, var(--mango) 0%, var(--pink) 100%);
+    color:#fff;
+    overflow:hidden;
+    text-align:center;
+    border-radius:0 0 40px 40px;
+  }
+  .deco{
+    position:absolute;
+    font-size:38px;
+    opacity:0.18;
+    filter:blur(0.2px);
+    animation:float 6s ease-in-out infinite;
+  }
+  .deco.d1{top:8%; left:6%; animation-delay:0s;}
+  .deco.d2{top:60%; left:88%; font-size:46px; animation-delay:1.2s;}
+  .deco.d3{top:10%; left:82%; font-size:30px; animation-delay:2s;}
+  .deco.d4{top:72%; left:10%; font-size:28px; animation-delay:0.6s;}
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-10px) rotate(8deg);}
+  }
+
+  .hero-badge{
+    display:inline-block;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(4px);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:14px;
+    animation:fadeUp .6s ease both;
+  }
+  .restaurant-name{
+    font-size:40px;
+    font-weight:700;
+    font-style:italic;
+    line-height:1.05;
+    animation:fadeUp .6s ease .08s both;
+  }
+  .tagline{
+    margin:10px 0 0;
+    font-size:15px;
+    font-weight:500;
+    opacity:0.95;
+    animation:fadeUp .6s ease .16s both;
+  }
+  .hero-meta{
+    margin-top:16px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    font-size:13px;
+    font-weight:600;
+    opacity:0.95;
+    animation:fadeUp .6s ease .24s both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- SEARCH ---------- */
+  .search-card{
+    position:relative;
+    margin:-34px 20px 0;
+    background:var(--white);
+    border-radius:var(--r-lg);
+    padding:16px;
+    box-shadow:var(--shadow-soft);
+    z-index:5;
+  }
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--cream-2);
+    border-radius:999px;
+    padding:11px 16px;
+  }
+  .search-box svg{flex-shrink:0; opacity:0.55;}
+  .search-box input{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink);
+    width:100%;
+  }
+  .search-box input::placeholder{color:var(--ink-soft);}
+  .clear-btn{
+    display:none;
+    align-items:center;
+    justify-content:center;
+    width:20px; height:20px;
+    border:none;
+    border-radius:50%;
+    background:var(--ink-soft);
+    color:#fff;
+    font-size:11px;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  .filter-pills{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+  }
+  .pill{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    border:1.5px solid #EDE1D0;
+    background:#fff;
+    padding:7px 14px;
+    border-radius:999px;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .pill.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+  .veg-mark{
+    width:12px; height:12px;
+    border:1.5px solid var(--leaf);
+    border-radius:3px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .veg-mark::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--leaf);}
+  .veg-mark.nonveg{border-color:var(--chili);}
+  .veg-mark.nonveg::after{background:var(--chili);}
+
+  /* ---------- STICKY TABS ---------- */
+  .sticky-wrap{
+    position:sticky;
+    top:0;
+    background:var(--cream);
+    z-index:20;
+    padding-top:16px;
+    box-shadow:0 8px 12px -8px rgba(36,26,18,0.06);
+  }
+  .tabs-bar{
+    position:relative;
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding:0 20px 14px;
+  }
+  .tabs-bar::-webkit-scrollbar{display:none;}
+  .tab{
+    flex-shrink:0;
+    border:none;
+    background:transparent;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    padding:8px 14px 12px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:color .2s ease;
+  }
+  .tab.active{color:var(--mango);}
+  .tab-indicator{
+    position:absolute;
+    bottom:8px;
+    height:3px;
+    border-radius:3px;
+    background:var(--mango);
+    transition:left .3s ease, width .3s ease;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu-content{padding:22px 20px 10px;}
+  .menu-section{margin-bottom:30px;}
+  .section-title{
+    font-size:21px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .items-grid{display:flex; flex-direction:column; gap:12px;}
+
+  .menu-item{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:var(--white);
+    border-radius:var(--r-md);
+    padding:13px;
+    box-shadow:var(--shadow-card);
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease, box-shadow .2s ease, transform .15s ease;
+    cursor:pointer;
+  }
+  .menu-item.visible{opacity:1; transform:none;}
+  .menu-item:hover{ box-shadow:0 10px 22px rgba(36,26,18,0.12); transform:translateY(-2px); }
+  .menu-item:active{ transform:scale(0.98); }
+  .menu-item:focus-visible{ outline:2px solid var(--mango); outline-offset:2px; }
+
+  .item-avatar{
+    position:relative;
+    width:52px; height:52px;
+    flex-shrink:0;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    background:var(--cream-2);
+    background-size:cover;
+    background-position:center;
+    overflow:visible;
+  }
+  .avatar-hint{
+    position:absolute;
+    bottom:-5px; right:-5px;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:var(--white);
+    box-shadow:0 2px 6px rgba(36,26,18,0.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .avatar-hint svg{ width:11px; height:11px; }
+  .item-info{flex:1; min-width:0;}
+  .item-top{display:flex; align-items:center; gap:7px;}
+  .item-name{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    font-weight:600;
+    margin:0;
+  }
+  .tag{
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:var(--pink);
+    background:var(--pink-soft);
+    padding:2px 7px;
+    border-radius:999px;
+  }
+  .item-desc{
+    margin:3px 0 0;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+  .item-price{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:15.5px;
+    color:var(--ink);
+    flex-shrink:0;
+    padding-left:4px;
+  }
+
+  .no-results{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--ink-soft);
+  }
+  .no-results-emoji{font-size:38px; margin-bottom:10px;}
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    text-align:center;
+    padding:34px 24px 100px;
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.8;
+  }
+  .site-footer h3{
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .edit-note{
+    margin-top:10px;
+    font-size:11px;
+    opacity:0.6;
+    font-style:italic;
+  }
+
+  /* ---------- DISH DETAIL MODAL ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0;
+    background:rgba(20,14,9,0.55);
+    backdrop-filter:blur(3px);
+    z-index:100;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .modal-backdrop.show{ opacity:1; pointer-events:auto; }
+
+  .dish-modal{
+    width:100%;
+    max-width:560px;
+    max-height:88vh;
+    overflow-y:auto;
+    background:var(--white);
+    border-radius:28px 28px 0 0;
+    transform:translateY(100%);
+    transition:transform .35s cubic-bezier(.32,.72,0,1);
+    position:relative;
+  }
+  .modal-backdrop.show .dish-modal{ transform:translateY(0); }
+
+  .modal-close{
+    position:absolute;
+    top:14px; right:14px;
+    width:34px; height:34px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    font-size:15px;
+    cursor:pointer;
+    z-index:2;
+  }
+
+  .modal-media{
+    height:230px;
+    position:relative;
+    overflow:hidden;
+    border-radius:28px 28px 0 0;
+    background:linear-gradient(135deg, var(--mango) 0%, var(--pink) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .modal-media img{ width:100%; height:100%; object-fit:cover; }
+  .modal-illustrated{
+    position:relative;
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-illustrated .blob{
+    position:absolute;
+    width:180px; height:180px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.16);
+    animation:float 5s ease-in-out infinite;
+  }
+  .modal-illustrated .emoji{
+    font-size:82px;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,0.2));
+    animation:float 5s ease-in-out infinite;
+  }
+  .modal-illustrated .note{
+    position:absolute;
+    bottom:12px;
+    font-size:11px;
+    font-weight:700;
+    color:rgba(255,255,255,0.85);
+    background:rgba(0,0,0,0.18);
+    padding:4px 10px;
+    border-radius:999px;
+    letter-spacing:0.02em;
+  }
+
+  .modal-body{ padding:20px; }
+  .modal-top{ display:flex; align-items:center; gap:8px; }
+  .modal-name{ font-size:23px; font-weight:600; }
+  .modal-desc{ margin:10px 0 0; font-size:14px; line-height:1.6; color:var(--ink-soft); }
+
+  .modal-order-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:20px;
+  }
+  .qty-stepper{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--cream-2);
+    border-radius:999px;
+    padding:6px 8px;
+  }
+  .qty-stepper button{
+    width:28px; height:28px;
+    border:none;
+    border-radius:50%;
+    background:var(--white);
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    font-size:16px;
+    font-weight:700;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .qty-stepper span{ font-weight:700; min-width:16px; text-align:center; }
+  .modal-price{ font-family:'Fraunces', serif; font-size:21px; font-weight:600; }
+
+  .modal-cta{
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    width:100%;
+    padding:14px;
+    border-radius:16px;
+    background:#25D366;
+    color:#fff;
+    font-family:inherit;
+    font-weight:700;
+    font-size:14.5px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+  }
+
+  /* ---------- FAB ---------- */
+  .fab{
+    position:fixed;
+    bottom:22px;
+    left:50%;
+    transform:translateX(148px);
+    width:56px; height:56px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 20px rgba(37,211,102,0.45);
+    z-index:30;
+    animation:pulse 2.4s ease infinite;
+    text-decoration:none;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 8px 20px rgba(37,211,102,0.45);}
+    50%{box-shadow:0 8px 26px rgba(37,211,102,0.7);}
+  }
+  @media (max-width:560px){
+    .fab{ left:auto; right:18px; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ================= HERO — EDIT: HERO ================= -->
+  <header class="hero">
+    <span class="deco d1">🍩</span>
+    <span class="deco d2">☕</span>
+    <span class="deco d3">🍕</span>
+    <span class="deco d4">🍰</span>
+    <div class="hero-badge">📍 Agra · Open Now</div>
+    <h1 class="restaurant-name">Café Bloom</h1>
+    <p class="tagline">Coffee, Comfort Food & Everything Nice</p>
+    <div class="hero-meta">
+      <span>⭐ 4.6 (312)</span>
+      <span>•</span>
+      <span>₹300 for two</span>
+    </div>
+  </header>
+
+  <!-- ================= SEARCH + FILTERS ================= -->
+  <div class="search-card">
+    <div class="search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search dishes, drinks, desserts...">
+      <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
+    </div>
+    <div class="filter-pills">
+      <button class="pill active" data-filter="all">All</button>
+      <button class="pill" data-filter="veg"><span class="veg-mark"></span>Veg</button>
+      <button class="pill" data-filter="nonveg"><span class="veg-mark nonveg"></span>Non-Veg</button>
+    </div>
+  </div>
+
+  <!-- ================= STICKY CATEGORY TABS ================= -->
+  <div class="sticky-wrap">
+    <nav class="tabs-bar" id="tabsBar">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="tab active" data-target="cat-cafe">☕ Cafe Bites</button>
+      <button class="tab" data-target="cat-starters">🥗 Starters</button>
+      <button class="tab" data-target="cat-main">🍛 Main Course</button>
+      <button class="tab" data-target="cat-rice">🍚 Rice & Biryani</button>
+      <button class="tab" data-target="cat-breads">🫓 Breads</button>
+      <button class="tab" data-target="cat-desserts">🍰 Desserts</button>
+      <button class="tab" data-target="cat-beverages">🥤 Beverages</button>
+    </nav>
+  </div>
+
+  <!-- ================= MENU ================= -->
+  <main class="menu-content" id="menuContent">
+
+    <!-- EDIT: CATEGORY — Cafe Bites -->
+    <section class="menu-section" id="cat-cafe">
+      <h2 class="section-title"><span>☕</span> Cafe Bites</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=400&h=400&fit=crop">
+          <div class="item-avatar">🥪</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Grilled Cheese Sandwich</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Buttery toasted bread, melted cheese, garden veggies</p>
+          </div>
+          <div class="item-price">₹149</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1619535860434-ba1d8fa12653?w=400&h=400&fit=crop">
+          <div class="item-avatar">🧀</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Cheesy Garlic Bread</h3><span class="veg-mark"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Toasted baguette, roasted garlic butter, mozzarella</p>
+          </div>
+          <div class="item-price">₹179</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=400&fit=crop">
+          <div class="item-avatar">🥞</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Fluffy Pancakes</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Stacked pancakes, maple syrup, whipped butter</p>
+          </div>
+          <div class="item-price">₹189</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍟</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Peri Peri Fries</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Crispy fries tossed in tangy peri peri seasoning</p>
+          </div>
+          <div class="item-price">₹129</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍜</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Veg Cheese Maggi</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Classic masala noodles loaded with veggies and cheese</p>
+          </div>
+          <div class="item-price">₹99</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDIT: CATEGORY — Starters -->
+    <section class="menu-section" id="cat-starters">
+      <h2 class="section-title"><span>🥗</span> Starters</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=400&fit=crop">
+          <div class="item-avatar">🍢</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Paneer Tikka</h3><span class="veg-mark"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Chargrilled cottage cheese, smoky tandoori spices</p>
+          </div>
+          <div class="item-price">₹239</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🥬</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Veg Spring Rolls</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Crispy rolls stuffed with cabbage, carrot and herbs</p>
+          </div>
+          <div class="item-price">₹179</div>
+        </div>
+
+        <div class="menu-item" data-veg="nonveg" data-photo="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=400&fit=crop">
+          <div class="item-avatar">🍗</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Chicken 65</h3><span class="veg-mark nonveg"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Spicy deep-fried chicken, curry leaves, chilli tempering</p>
+          </div>
+          <div class="item-price">₹269</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🧀</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Chilli Paneer</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Wok-tossed paneer, peppers, onions, soy-chilli glaze</p>
+          </div>
+          <div class="item-price">₹249</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🌿</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Hara Bhara Kebab</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Spinach and green pea patties, pan-seared</p>
+          </div>
+          <div class="item-price">₹199</div>
+        </div>
+
+        <div class="menu-item" data-veg="nonveg">
+          <div class="item-avatar">🍖</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Chicken Lollipop</h3><span class="veg-mark nonveg"></span></div>
+            <p class="item-desc">Frenched chicken wings, tossed in spicy glaze</p>
+          </div>
+          <div class="item-price">₹279</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDIT: CATEGORY — Main Course -->
+    <section class="menu-section" id="cat-main">
+      <h2 class="section-title"><span>🍛</span> Main Course</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="nonveg" data-photo="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&h=400&fit=crop">
+          <div class="item-avatar">🍲</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Butter Chicken</h3><span class="veg-mark nonveg"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Tandoori chicken simmered in a rich tomato-butter gravy</p>
+          </div>
+          <div class="item-price">₹329</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=400&fit=crop">
+          <div class="item-avatar">🫘</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Dal Makhani</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Black lentils, slow-cooked overnight with cream and butter</p>
+          </div>
+          <div class="item-price">₹229</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🧈</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Paneer Butter Masala</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Cottage cheese cubes in a velvety cashew-tomato gravy</p>
+          </div>
+          <div class="item-price">₹269</div>
+        </div>
+
+        <div class="menu-item" data-veg="nonveg">
+          <div class="item-avatar">🌶️</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Kadai Chicken</h3><span class="veg-mark nonveg"></span></div>
+            <p class="item-desc">Chicken tossed with peppers in a bold kadai masala</p>
+          </div>
+          <div class="item-price">₹309</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🥘</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Veg Kofta Curry</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Vegetable dumplings in a mildly spiced onion-tomato gravy</p>
+          </div>
+          <div class="item-price">₹239</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🥬</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Palak Paneer</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Cottage cheese cubes in a smooth spinach gravy</p>
+          </div>
+          <div class="item-price">₹259</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDIT: CATEGORY — Rice & Biryani -->
+    <section class="menu-section" id="cat-rice">
+      <h2 class="section-title"><span>🍚</span> Rice & Biryani</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍚</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Veg Biryani</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Fragrant basmati rice, mixed vegetables, whole spices</p>
+          </div>
+          <div class="item-price">₹239</div>
+        </div>
+
+        <div class="menu-item" data-veg="nonveg" data-photo="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=400&fit=crop">
+          <div class="item-avatar">🍗</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Chicken Biryani</h3><span class="veg-mark nonveg"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Slow-cooked dum biryani, tender chicken, saffron rice</p>
+          </div>
+          <div class="item-price">₹299</div>
+        </div>
+
+        <div class="menu-item" data-veg="nonveg">
+          <div class="item-avatar">🍳</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Egg Fried Rice</h3><span class="veg-mark nonveg"></span></div>
+            <p class="item-desc">Wok-tossed rice, scrambled egg, spring onion</p>
+          </div>
+          <div class="item-price">₹179</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🌾</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Jeera Rice</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Steamed basmati rice tempered with cumin</p>
+          </div>
+          <div class="item-price">₹149</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDIT: CATEGORY — Breads -->
+    <section class="menu-section" id="cat-breads">
+      <h2 class="section-title"><span>🫓</span> Breads</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🫓</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Butter Naan</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Soft leavened bread, brushed with butter</p>
+          </div>
+          <div class="item-price">₹59</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🧄</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Garlic Naan</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Tandoor-baked naan topped with garlic and coriander</p>
+          </div>
+          <div class="item-price">₹69</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍞</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Tandoori Roti</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Whole wheat bread, baked fresh in the tandoor</p>
+          </div>
+          <div class="item-price">₹35</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🥖</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Lachha Paratha</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Multi-layered, flaky whole wheat flatbread</p>
+          </div>
+          <div class="item-price">₹65</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDIT: CATEGORY — Desserts -->
+    <section class="menu-section" id="cat-desserts">
+      <h2 class="section-title"><span>🍰</span> Desserts</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1666205448553-04a5a72a7ef7?w=400&h=400&fit=crop">
+          <div class="item-avatar">🍡</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Gulab Jamun</h3><span class="veg-mark"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Warm milk dumplings soaked in rose-cardamom syrup</p>
+          </div>
+          <div class="item-price">₹99</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=400&fit=crop">
+          <div class="item-avatar">🍫</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Chocolate Brownie</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Fudgy brownie served with vanilla ice cream</p>
+          </div>
+          <div class="item-price">₹149</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍮</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Rasmalai</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Soft cottage cheese discs in saffron-cardamom milk</p>
+          </div>
+          <div class="item-price">₹119</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍨</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Ice Cream Sundae</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Layers of ice cream, chocolate sauce, nuts and wafer</p>
+          </div>
+          <div class="item-price">₹139</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDIT: CATEGORY — Beverages -->
+    <section class="menu-section" id="cat-beverages">
+      <h2 class="section-title"><span>🥤</span> Beverages</h2>
+      <div class="items-grid">
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=400&h=400&fit=crop">
+          <div class="item-avatar">🫖</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Masala Chai</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Freshly brewed tea with warming Indian spices</p>
+          </div>
+          <div class="item-price">₹49</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg" data-photo="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop">
+          <div class="item-avatar">🥤</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Cold Coffee</h3><span class="veg-mark"></span><span class="tag">Bestseller</span></div>
+            <p class="item-desc">Blended coffee, milk and ice cream, topped with cocoa</p>
+          </div>
+          <div class="item-price">₹139</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍋</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Fresh Lime Soda</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Sweet, salted or plain — served chilled</p>
+          </div>
+          <div class="item-price">₹79</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🥭</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Mango Lassi</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Thick yoghurt shake, blended with fresh mango pulp</p>
+          </div>
+          <div class="item-price">₹99</div>
+        </div>
+
+        <div class="menu-item" data-veg="veg">
+          <div class="item-avatar">🍹</div>
+          <div class="item-info">
+            <div class="item-top"><h3 class="item-name">Virgin Mojito</h3><span class="veg-mark"></span></div>
+            <p class="item-desc">Fresh mint, lime and soda over crushed ice</p>
+          </div>
+          <div class="item-price">₹129</div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="no-results" id="noResults" hidden>
+      <div class="no-results-emoji">🔍</div>
+      <p>No dishes found. Try a different search.</p>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER — EDIT: FOOTER ================= -->
+  <footer class="site-footer">
+    <h3>Café Bloom</h3>
+    <p>📍 Sadar Bazaar, Agra, Uttar Pradesh</p>
+    <p>🕒 Mon – Sun: 9:00 AM – 11:00 PM</p>
+    <p>📞 +91 98765 43210</p>
+    <p class="edit-note">Placeholder details — replace with your restaurant's info</p>
+  </footer>
+
+</div>
+
+<!-- EDIT: WHATSAPP — replace the number in the WHATSAPP_NUMBER constant near the top of the script below (country code, no + or spaces) -->
+<a href="#" id="waFab" class="fab" target="_blank" aria-label="Order on WhatsApp">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2m0 1.67c2.24 0 4.35.87 5.93 2.46a8.23 8.23 0 012.42 5.85c0 4.55-3.7 8.25-8.26 8.25a8.3 8.3 0 01-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.27-4.4c0-4.55 3.7-8.3 8.18-8.3M8.53 6.75c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.7 2.72 4.19 3.7 2.07.82 2.49.66 2.94.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.48-.4-.42-.56-.43H8.53z"/></svg>
+</a>
+
+<!-- ================= DISH DETAIL MODAL (opens on tap, shows photo if provided) ================= -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="dish-modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <h3 class="modal-name" id="modalName"></h3>
+        <span class="veg-mark" id="modalVegMark"></span>
+        <span class="tag" id="modalTag" hidden>Bestseller</span>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-order-row">
+        <div class="qty-stepper">
+          <button id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="qtyValue">1</span>
+          <button id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="modal-price" id="modalPrice"></div>
+      </div>
+      <a class="modal-cta" id="modalWhatsapp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2m0 1.67c2.24 0 4.35.87 5.93 2.46a8.23 8.23 0 012.42 5.85c0 4.55-3.7 8.25-8.26 8.25a8.3 8.3 0 01-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.27-4.4c0-4.55 3.7-8.3 8.18-8.3M8.53 6.75c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.7 2.72 4.19 3.7 2.07.82 2.49.66 2.94.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.48-.4-.42-.56-.43H8.53z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // EDIT: WHATSAPP — restaurant's WhatsApp number, country code first, no + or spaces
+  const WHATSAPP_NUMBER = '919876543210';
+  document.getElementById('waFab').href =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I'd like to place an order")}`;
+
+  // ---------- ELEMENTS ----------
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.menu-section');
+  const tabsBar = document.getElementById('tabsBar');
+  const indicator = document.getElementById('tabIndicator');
+  const stickyWrap = document.querySelector('.sticky-wrap');
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearSearch');
+  const pills = document.querySelectorAll('.pill');
+  const noResults = document.getElementById('noResults');
+  let vegState = 'all';
+
+  // ---------- TAB INDICATOR ----------
+  function moveIndicator(tab){
+    if(!tab) return;
+    indicator.style.width = tab.offsetWidth + 'px';
+    indicator.style.left = tab.offsetLeft + 'px';
+  }
+  function setActiveTab(tab){
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    moveIndicator(tab);
+  }
+
+  // ---------- TAB CLICK: SMOOTH SCROLL ----------
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      setActiveTab(tab);
+      const target = document.getElementById(tab.dataset.target);
+      const offset = stickyWrap.offsetHeight + 10;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  // ---------- SCROLLSPY ----------
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const match = document.querySelector(`.tab[data-target="${entry.target.id}"]`);
+        if (match) setActiveTab(match);
+      }
+    });
+  }, { rootMargin: `-${stickyWrap.offsetHeight + 20}px 0px -65% 0px`, threshold: 0 });
+  sections.forEach(s => spy.observe(s));
+
+  // ---------- REVEAL ON SCROLL ----------
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        reveal.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.menu-item').forEach(item => reveal.observe(item));
+
+  // ---------- SEARCH + VEG FILTER ----------
+  function applyFilters(){
+    const term = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+
+    sections.forEach(section => {
+      let sectionHasVisible = false;
+      section.querySelectorAll('.menu-item').forEach(item => {
+        const name = item.querySelector('.item-name').textContent.toLowerCase();
+        const desc = item.querySelector('.item-desc').textContent.toLowerCase();
+        const veg = item.dataset.veg;
+        const matchesSearch = !term || name.includes(term) || desc.includes(term);
+        const matchesVeg = vegState === 'all' || veg === vegState;
+        const show = matchesSearch && matchesVeg;
+        item.style.display = show ? '' : 'none';
+        if (show) { sectionHasVisible = true; anyVisible = true; }
+      });
+      section.style.display = sectionHasVisible ? '' : 'none';
+    });
+
+    noResults.hidden = anyVisible;
+    clearBtn.style.display = term ? 'flex' : 'none';
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    applyFilters();
+    searchInput.focus();
+  });
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      vegState = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  // ---------- AVATAR "TAP TO VIEW" HINT ICON ----------
+  const hintIconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#FF6A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+  document.querySelectorAll('.item-avatar').forEach(avatar => {
+    const hint = document.createElement('span');
+    hint.className = 'avatar-hint';
+    hint.innerHTML = hintIconSVG;
+    avatar.appendChild(hint);
+  });
+
+  // make each dish card keyboard-accessible
+  document.querySelectorAll('.menu-item').forEach(item => {
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+  });
+
+  // ---------- DISH DETAIL MODAL ----------
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalMedia = document.getElementById('modalMedia');
+  const modalName = document.getElementById('modalName');
+  const modalVegMark = document.getElementById('modalVegMark');
+  const modalTag = document.getElementById('modalTag');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalWhatsapp = document.getElementById('modalWhatsapp');
+  const qtyValueEl = document.getElementById('qtyValue');
+  const qtyMinus = document.getElementById('qtyMinus');
+  const qtyPlus = document.getElementById('qtyPlus');
+  const modalClose = document.getElementById('modalClose');
+
+  let currentDish = null;
+  let qty = 1;
+
+  // A few decorative gradients so illustrated placeholders vary by category
+  const gradients = [
+    'linear-gradient(135deg, var(--mango) 0%, var(--pink) 100%)',
+    'linear-gradient(135deg, #FFB020 0%, var(--mango) 100%)',
+    'linear-gradient(135deg, #FF3D77 0%, #7A3DFF 100%)',
+    'linear-gradient(135deg, #1E9E5A 0%, #6FCF97 100%)'
+  ];
+
+  function openDish(item){
+    currentDish = item;
+    qty = 1;
+    qtyValueEl.textContent = qty;
+
+    const name = item.querySelector('.item-name').textContent;
+    const desc = item.querySelector('.item-desc').textContent;
+    const emoji = item.querySelector('.item-avatar').textContent.trim();
+    const veg = item.dataset.veg;
+    const photo = item.dataset.photo || '';
+    const isBestseller = !!item.querySelector('.tag');
+
+    modalName.textContent = name;
+    modalDesc.textContent = desc;
+    modalVegMark.className = 'veg-mark' + (veg === 'nonveg' ? ' nonveg' : '');
+    modalTag.hidden = !isBestseller;
+
+    // media: real photo if provided, otherwise a premium illustrated placeholder
+    if (photo) {
+      modalMedia.style.background = 'var(--cream-2)';
+      modalMedia.innerHTML = `<img src="${photo}" alt="${name}" onerror="this.parentElement.dispatchEvent(new Event('imgfail'))">`;
+    } else {
+      const gradient = gradients[Math.floor(Math.random() * gradients.length)];
+      modalMedia.style.background = gradient;
+      modalMedia.innerHTML = `
+        <div class="modal-illustrated">
+          <div class="blob"></div>
+          <span class="emoji">${emoji}</span>
+          <span class="note">📷 Add a real photo — see file header</span>
+        </div>`;
+    }
+
+    updatePriceUI();
+    modalBackdrop.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // graceful fallback if a supplied photo URL fails to load
+  modalMedia.addEventListener('imgfail', () => {
+    if (!currentDish) return;
+    const gradient = gradients[0];
+    const emoji = currentDish.querySelector('.item-avatar').textContent.trim();
+    modalMedia.style.background = gradient;
+    modalMedia.innerHTML = `
+      <div class="modal-illustrated">
+        <div class="blob"></div>
+        <span class="emoji">${emoji}</span>
+        <span class="note">📷 Add a real photo — see file header</span>
+      </div>`;
+  });
+
+  function updatePriceUI(){
+    const unitPrice = parseInt(currentDish.querySelector('.item-price').textContent.replace(/[^0-9]/g, ''), 10);
+    const total = unitPrice * qty;
+    modalPrice.textContent = '₹' + total;
+    const name = currentDish.querySelector('.item-name').textContent;
+    const message = `Hi! I'd like to order: ${qty} x ${name} (₹${total})`;
+    modalWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  function closeModal(){
+    modalBackdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  qtyMinus.addEventListener('click', () => { if (qty > 1) { qty--; qtyValueEl.textContent = qty; updatePriceUI(); } });
+  qtyPlus.addEventListener('click', () => { if (qty < 20) { qty++; qtyValueEl.textContent = qty; updatePriceUI(); } });
+
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // event delegation: any tap on a dish card opens its detail modal
+  document.getElementById('menuContent').addEventListener('click', (e) => {
+    const item = e.target.closest('.menu-item');
+    if (item) openDish(item);
+  });
+  document.getElementById('menuContent').addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('menu-item')) {
+      e.preventDefault();
+      openDish(e.target);
+    }
+  });
+
+  // ---------- INIT ----------
+  window.addEventListener('load', () => moveIndicator(document.querySelector('.tab.active')));
+  window.addEventListener('resize', () => moveIndicator(document.querySelector('.tab.active')));
+  moveIndicator(document.querySelector('.tab.active'));
+  applyFilters();
+</script>
+
+</body>
+</html>
